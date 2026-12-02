@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>メール営業テンプレ ビルダー</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&display=swap');
+  body { font-family: 'Noto Sans JP', sans-serif; }
+  .tab-active { border-bottom: 2px solid #f59e0b; color: #f59e0b; }
+</style>
+</head>
+<body class="bg-gray-900 text-white min-h-screen p-4">
+  <h1 class="text-xl font-bold mb-4 text-amber-400 text-center">メール営業テンプレ ビルダー</h1>
+
+  <div class="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-4">
+    <!-- 入力パネル -->
+    <div class="bg-gray-800 rounded-xl p-4 space-y-3">
+      <h2 class="text-sm font-bold text-gray-300 mb-2">テンプレート設定</h2>
+
+      <div>
+        <label for="f-company" class="text-xs text-gray-400 block mb-1">自社名</label>
+        <input type="text" id="f-company" class="input-field w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-sm focus:outline-none focus:border-amber-400" placeholder="株式会社テック" aria-label="自社名">
+      </div>
+      <div>
+        <label for="f-product" class="text-xs text-gray-400 block mb-1">製品/サービス名</label>
+        <input type="text" id="f-product" class="input-field w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-sm focus:outline-none focus:border-amber-400" placeholder="AIコスト削減ツール" aria-label="製品またはサービス名">
+      </div>
+      <div>
+        <label for="f-benefit" class="text-xs text-gray-400 block mb-1">主な価値提案（1〜2文）</label>
+        <input type="text" id="f-benefit" class="input-field w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-sm focus:outline-none focus:border-amber-400" placeholder="コストを30%削減しながら生産性を2倍に" aria-label="主な価値提案">
+      </div>
+      <div>
+        <label for="f-cta" class="text-xs text-gray-400 block mb-1">CTA（行動喚起）</label>
+        <input type="text" id="f-cta" class="input-field w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-sm focus:outline-none focus:border-amber-400" placeholder="15分のデモをご覧ください" aria-label="行動喚起文">
+      </div>
+      <div>
+        <label for="f-name" class="text-xs text-gray-400 block mb-1">署名（名前）</label>
+        <input type="text" id="f-name" class="input-field w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-sm focus:outline-none focus:border-amber-400" placeholder="田中 太郎" aria-label="署名名前">
+      </div>
+      <div>
+        <label for="f-title" class="text-xs text-gray-400 block mb-1">署名（役職）</label>
+        <input type="text" id="f-title" class="input-field w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-sm focus:outline-none focus:border-amber-400" placeholder="営業部長" aria-label="署名役職">
+      </div>
+      <div>
+        <label for="f-email" class="text-xs text-gray-400 block mb-1">署名（メール）</label>
+        <input type="text" id="f-email" class="input-field w-full bg-gray-700 border border-gray-600 rounded px-3 py-2 text-sm focus:outline-none focus:border-amber-400" placeholder="tanaka@example.co.jp" aria-label="署名メールアドレス">
+      </div>
+
+      <button id="btn-generate" class="w-full py-2 bg-amber-600 hover:bg-amber-500 rounded font-bold text-sm transition" aria-label="A/Bバリアントを生成">
+        🚀 A/B バリアントを生成
+      </button>
+    </div>
+
+    <!-- 出力パネル -->
+    <div class="space-y-3">
+      <!-- タブ -->
+      <div class="flex gap-4 border-b border-gray-700">
+        <button class="variant-tab pb-2 text-sm tab-active" data-tab="a" aria-pressed="true">バリアント A</button>
+        <button class="variant-tab pb-2 text-sm text-gray-400" data-tab="b" aria-pressed="false">バリアント B</button>
+      </div>
+
+      <!-- バリアント A -->
+      <div id="tab-a" class="space-y-2">
+        <div class="bg-gray-800 rounded p-3">
+          <div class="flex justify-between items-center mb-1">
+            <span class="text-xs text-gray-400">件名</span>
+            <button class="copy-btn text-xs px-2 py-0.5 bg-gray-700 hover:bg-gray-600 rounded" data-target="subject-a" aria-label="件名をコピー">コピー</button>
+          </div>
+          <div id="subject-a" class="text-sm font-bold text-amber-300 bg-gray-900 rounded p-2"></div>
+        </div>
+        <div class="bg-gray-800 rounded p-3">
+          <div class="flex justify-between items-center mb-1">
+            <span class="text-xs text-gray-400">本文</span>
+            <button class="copy-btn text-xs px-2 py-0.5 bg-gray-700 hover:bg-gray-600 rounded" data-target="body-a" aria-label="本文をコピー">コピー</button>
+          </div>
+          <pre id="body-a" class="text-xs text-gray-200 bg-gray-900 rounded p-2 whitespace-pre-wrap leading-relaxed max-h-64 overflow-y-auto"></pre>
+        </div>
+      </div>
+
+      <!-- バリアント B -->
+      <div id="tab-b" class="space-y-2 hidden">
+        <div class="bg-gray-800 rounded p-3">
+          <div class="flex justify-between items-center mb-1">
+            <span class="text-xs text-gray-400">件名</span>
+            <button class="copy-btn text-xs px-2 py-0.5 bg-gray-700 hover:bg-gray-600 rounded" data-target="subject-b" aria-label="件名をコピー">コピー</button>
+          </div>
+          <div id="subject-b" class="text-sm font-bold text-amber-300 bg-gray-900 rounded p-2"></div>
+        </div>
+        <div class="bg-gray-800 rounded p-3">
+          <div class="flex justify-between items-center mb-1">
+            <span class="text-xs text-gray-400">本文</span>
+            <button class="copy-btn text-xs px-2 py-0.5 bg-gray-700 hover:bg-gray-600 rounded" data-target="body-b" aria-label="本文をコピー">コピー</button>
+          </div>
+          <pre id="body-b" class="text-xs text-gray-200 bg-gray-900 rounded p-2 whitespace-pre-wrap leading-relaxed max-h-64 overflow-y-auto"></pre>
+        </div>
+      </div>
+
+      <div id="copy-toast" class="hidden text-center text-xs text-green-400 py-1" aria-live="assertive">コピーしました！</div>
+
+      <!-- ヒント -->
+      <div class="bg-gray-800 rounded p-3 text-xs text-gray-400 space-y-1">
+        <p class="font-bold text-amber-400">A/B テストのポイント</p>
+        <p>• A: 価値訴求型（ベネフィット前面）</p>
+        <p>• B: 問題解決型（ペイン前面）</p>
+        <p>• 件名の開封率、CTAのクリック率を比較測定</p>
+      </div>
+    </div>
+  </div>
+
+<script>
+function getVal(id) {
+  return document.getElementById(id).value.trim();
+}
+
+function setText(id, text) {
+  const el = document.getElementById(id);
+  el.textContent = text;
+}
+
+function generateVariants() {
+  const company = getVal('f-company') || '弊社';
+  const product = getVal('f-product') || '新サービス';
+  const benefit = getVal('f-benefit') || '業務効率を大幅に改善';
+  const cta = getVal('f-cta') || 'ご連絡をお待ちしています';
+  const name = getVal('f-name') || '担当者';
+  const title = getVal('f-title') || '';
+  const email = getVal('f-email') || '';
+
+  const sig = [name, title, company, email].filter(Boolean).join('\n');
+
+  // Variant A: 価値訴求型
+  const subA = `【${product}】${benefit}の実績をご共有します`;
+  const bodyA = `ご担当者様
+
+突然のご連絡を失礼いたします。
+${company}の${name}と申します。
+
+${product}を通じて、${benefit}を実現した事例をぜひご紹介させてください。
+
+─────────────────────
+▶ 主な特徴:
+・導入企業平均で成果が出るまで最短2週間
+・初期費用0円・月額固定制で予算管理が容易
+・専任サポートチームによる伴走支援付き
+─────────────────────
+
+${cta}
+
+ご都合の良い日時をお知らせいただければ、
+30分ほどのお時間でご説明させていただきます。
+
+ご検討のほど、よろしくお願いいたします。
+
+${sig}`;
+
+  // Variant B: 問題解決型
+  const subB = `${product}で課題を解決—今すぐ確認を`;
+  const bodyB = `ご担当者様
+
+以下のような課題を抱えていませんか？
+
+・業務の非効率で残業が増えている
+・コストが予算をオーバーしやすい
+・競合に後れを取っていると感じる
+
+${company}の${product}は、まさにこれらの課題に特化して開発されました。
+
+${benefit}を実現する具体的な方法を、事例を交えてご紹介します。
+
+${cta}
+
+もし興味をお持ちでしたら、今週中に5分だけお時間をいただけませんか？
+簡単な質問にお答えするだけで結構です。
+
+以下のメール/お電話でいつでもご連絡ください。
+
+${sig}`;
+
+  setText('subject-a', subA);
+  setText('body-a', bodyA);
+  setText('subject-b', subB);
+  setText('body-b', bodyB);
+
+  // localStorage保存
+  const data = {company, product, benefit, cta, name, title, email};
+  localStorage.setItem('email_builder', JSON.stringify(data));
+}
+
+document.getElementById('btn-generate').addEventListener('click', generateVariants);
+
+// Tab switching
+document.querySelectorAll('.variant-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.variant-tab').forEach(t => {
+      t.className = 'variant-tab pb-2 text-sm text-gray-400';
+      t.setAttribute('aria-pressed', 'false');
+    });
+    tab.className = 'variant-tab pb-2 text-sm tab-active';
+    tab.setAttribute('aria-pressed', 'true');
+    document.getElementById('tab-a').classList.toggle('hidden', tab.dataset.tab !== 'a');
+    document.getElementById('tab-b').classList.toggle('hidden', tab.dataset.tab !== 'b');
+  });
+});
+
+// Copy buttons
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const target = document.getElementById(btn.dataset.target);
+    const text = target.textContent;
+    navigator.clipboard.writeText(text).then(() => {
+      const toast = document.getElementById('copy-toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2000);
+    });
+  });
+});
+
+// リアルタイム生成
+document.querySelectorAll('.input-field').forEach(el => {
+  el.addEventListener('input', generateVariants);
+});
+
+// localStorage復元
+const saved = localStorage.getItem('email_builder');
+if (saved) {
+  try {
+    const d = JSON.parse(saved);
+    if (d.company) document.getElementById('f-company').value = d.company;
+    if (d.product) document.getElementById('f-product').value = d.product;
+    if (d.benefit) document.getElementById('f-benefit').value = d.benefit;
+    if (d.cta) document.getElementById('f-cta').value = d.cta;
+    if (d.name) document.getElementById('f-name').value = d.name;
+    if (d.title) document.getElementById('f-title').value = d.title;
+    if (d.email) document.getElementById('f-email').value = d.email;
+  } catch(e) {}
+}
+
+generateVariants();
+</script>
+</body>
+</html>
